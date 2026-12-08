@@ -12,7 +12,6 @@ import '../widgets/cart_badge_button.dart';
 import '../widgets/package_option_card.dart';
 import '../widgets/service_artwork.dart';
 
-/// Screen 3: Service Details — directly implements Chill Ghar's `04 - Services` Figma screen.
 class ServiceDetailsScreen extends ConsumerWidget {
   const ServiceDetailsScreen({super.key, required this.serviceId});
 
@@ -332,7 +331,10 @@ class _MetadataRow extends StatelessWidget {
               size: 15,
             ),
             const SizedBox(width: 4),
-            Text(service.duration, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              service.duration,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
         ),
         Row(

@@ -5,7 +5,6 @@ import '../../../core/utils/currency_formatter.dart';
 import '../models/home_service.dart';
 import 'service_artwork.dart';
 
-/// Full-width service card used on Explore (Recommended) and Service Listing.
 class ServiceListCard extends StatelessWidget {
   const ServiceListCard({
     super.key,
@@ -118,8 +117,9 @@ class ServiceListCard extends StatelessWidget {
                             const SizedBox(width: 4),
                             Text(
                               service.duration,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(fontSize: 11.5),
+                              style: Theme.of(
+                                context,
+                              ).textTheme.bodySmall?.copyWith(fontSize: 11.5),
                             ),
                           ],
                         ),

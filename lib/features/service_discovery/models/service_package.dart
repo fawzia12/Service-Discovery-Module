@@ -1,4 +1,3 @@
-/// Package tier required by the Service Details specification.
 enum PackageTier {
   basic('Basic'),
   standard('Standard'),
@@ -8,7 +7,6 @@ enum PackageTier {
   final String label;
 }
 
-/// Selectable tier package for a home service.
 class ServicePackage {
   const ServicePackage({
     required this.id,

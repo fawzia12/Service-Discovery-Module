@@ -6,7 +6,6 @@ import '../models/home_service.dart';
 import '../models/service_category.dart';
 import '../models/service_package.dart';
 
-/// Price filter buckets used on the Service Listing screen.
 enum PriceFilterRange {
   all('All prices'),
   under600('Under Rs 600'),
@@ -27,7 +26,6 @@ enum PriceFilterRange {
   }
 }
 
-/// Sort modes available on the Service Listing screen.
 enum ServiceSortOption {
   recommended('Recommended'),
   priceLowToHigh('Price: Low to High'),
@@ -38,7 +36,6 @@ enum ServiceSortOption {
   final String label;
 }
 
-/// Immutable filter & sort state for the Service Listing screen.
 class ListingFilterState {
   const ListingFilterState({
     this.selectedCategoryId,
@@ -75,7 +72,6 @@ class ListingFilterState {
   }
 }
 
-/// Manages search, category, price filter, and sorting state for Service Listing.
 class ListingFilterNotifier extends Notifier<ListingFilterState> {
   @override
   ListingFilterState build() => const ListingFilterState();
@@ -114,7 +110,6 @@ class ListingFilterNotifier extends Notifier<ListingFilterState> {
   }
 }
 
-/// Tracks the currently selected package ID for a given service ID.
 class SelectedPackageNotifier extends FamilyNotifier<String, String> {
   @override
   String build(String arg) {
@@ -130,7 +125,6 @@ class SelectedPackageNotifier extends FamilyNotifier<String, String> {
   }
 }
 
-/// Manages the in-memory booking cart across all three screens.
 class CartNotifier extends Notifier<List<CartItem>> {
   @override
   List<CartItem> build() => const [];
@@ -247,13 +241,11 @@ final cartProvider = NotifierProvider<CartNotifier, List<CartItem>>(
 );
 
 final cartItemCountProvider = Provider<int>(
-  (ref) => ref
-      .watch(cartProvider)
-      .fold<int>(0, (sum, item) => sum + item.quantity),
+  (ref) =>
+      ref.watch(cartProvider).fold<int>(0, (sum, item) => sum + item.quantity),
 );
 
 final cartTotalProvider = Provider<int>(
-  (ref) => ref
-      .watch(cartProvider)
-      .fold<int>(0, (sum, item) => sum + item.lineTotal),
+  (ref) =>
+      ref.watch(cartProvider).fold<int>(0, (sum, item) => sum + item.lineTotal),
 );

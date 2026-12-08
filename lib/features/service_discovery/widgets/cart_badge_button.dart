@@ -6,7 +6,6 @@ import '../../../core/utils/currency_formatter.dart';
 import '../providers/service_discovery_providers.dart';
 import 'service_artwork.dart';
 
-/// Top-bar cart button showing the live count badge and opening a cart preview.
 class CartBadgeButton extends ConsumerWidget {
   const CartBadgeButton({super.key});
 
@@ -69,7 +68,6 @@ class CartBadgeButton extends ConsumerWidget {
   }
 }
 
-/// Shows an in-memory cart preview sheet so added packages can be verified.
 void showCartPreviewSheet(BuildContext context) {
   showModalBottomSheet<void>(
     context: context,

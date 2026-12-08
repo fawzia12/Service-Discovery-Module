@@ -13,7 +13,6 @@ import '../widgets/empty_services_view.dart';
 import '../widgets/popular_service_card.dart';
 import '../widgets/service_list_card.dart';
 
-/// Screen 1: Explore Services — inspired by Chill Ghar's `03 - Home` Figma screen.
 class ExploreServicesScreen extends ConsumerStatefulWidget {
   const ExploreServicesScreen({super.key});
 
@@ -70,9 +69,7 @@ class _ExploreServicesScreenState extends ConsumerState<ExploreServicesScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _ExploreHeader(
-                      onLocationTap: () => _openListing(),
-                    ),
+                    _ExploreHeader(onLocationTap: () => _openListing()),
                     const SizedBox(height: 18),
                     Text(
                       'Salaam, Ayesha',
@@ -95,9 +92,7 @@ class _ExploreServicesScreenState extends ConsumerState<ExploreServicesScreen> {
                     ),
                     if (!hasQuery) ...[
                       const SizedBox(height: 18),
-                      _UrgentBookingBanner(
-                        onBookNow: () => _openListing(),
-                      ),
+                      _UrgentBookingBanner(onBookNow: () => _openListing()),
                       const SizedBox(height: 22),
                       _SectionTitleRow(
                         title: 'Services',
@@ -326,10 +321,7 @@ class _UrgentBookingBanner extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         gradient: const LinearGradient(
-          colors: [
-            AppColors.primaryPurple,
-            AppColors.primaryPurpleGradientEnd,
-          ],
+          colors: [AppColors.primaryPurple, AppColors.primaryPurpleGradientEnd],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

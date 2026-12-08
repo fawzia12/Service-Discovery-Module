@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 
-/// Root application widget wiring Riverpod and GoRouter for Chill Ghar.
 class ChillGharApp extends ConsumerWidget {
   const ChillGharApp({super.key});
 

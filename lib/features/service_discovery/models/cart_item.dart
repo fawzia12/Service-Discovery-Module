@@ -1,7 +1,6 @@
 import 'home_service.dart';
 import 'service_package.dart';
 
-/// Item added to the in-memory Chill Ghar booking cart.
 class CartItem {
   const CartItem({
     required this.service,

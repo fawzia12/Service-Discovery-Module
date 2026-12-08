@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'service_package.dart';
 
-/// Domain entity representing a bookable Chill Ghar home service.
 class HomeService {
   const HomeService({
     required this.id,
@@ -40,16 +39,13 @@ class HomeService {
   final bool isPopular;
   final bool isRecommended;
 
-  /// Lowest package price shown as the starting price on service cards.
   int get startingPrice => packages.map((p) => p.price).reduce(math.min);
 
-  /// Default pre-selected package (Standard tier when available).
   ServicePackage get defaultPackage => packages.firstWhere(
     (p) => p.tier == PackageTier.standard,
     orElse: () => packages.first,
   );
 
-  /// Matches user search queries across name, category, descriptions, and packages.
   bool matchesQuery(String query) {
     final normalized = query.trim().toLowerCase();
     if (normalized.isEmpty) return true;

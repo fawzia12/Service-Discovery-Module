@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Represents a home service category displayed on Explore and Listing screens.
 class ServiceCategory {
   const ServiceCategory({
     required this.id,

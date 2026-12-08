@@ -4,7 +4,6 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../models/service_package.dart';
 
-/// Package radio card matching Chill Ghar's `04 - Services - Service Details`.
 class PackageOptionCard extends StatelessWidget {
   const PackageOptionCard({
     super.key,

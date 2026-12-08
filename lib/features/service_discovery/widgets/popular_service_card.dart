@@ -5,7 +5,6 @@ import '../../../core/utils/currency_formatter.dart';
 import '../models/home_service.dart';
 import 'service_artwork.dart';
 
-/// Compact service card for Popular and Recommended sections on Explore.
 class PopularServiceCard extends StatelessWidget {
   const PopularServiceCard({
     super.key,
@@ -97,9 +96,9 @@ class PopularServiceCard extends StatelessWidget {
                   '${service.categoryLabel} · ${service.duration}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 11.5,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(fontSize: 11.5),
                 ),
                 const Spacer(),
                 Row(

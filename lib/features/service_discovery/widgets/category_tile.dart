@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-/// Category grid tile matching Chill Ghar's 4-column category grid on Home.
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
     super.key,
@@ -30,11 +29,7 @@ class CategoryTile extends StatelessWidget {
               color: AppColors.lightPurple,
               borderRadius: BorderRadius.circular(18),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.primaryPurple,
-              size: 28,
-            ),
+            child: Icon(icon, color: AppColors.primaryPurple, size: 28),
           ),
           const SizedBox(height: 8),
           Text(

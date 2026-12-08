@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Color tokens extracted from the Chill Ghar Figma design system.
 abstract final class AppColors {
   static const Color primaryPurple = Color(0xFF5B3DF5);
   static const Color primaryPurpleGradientEnd = Color(0xFF7458FF);

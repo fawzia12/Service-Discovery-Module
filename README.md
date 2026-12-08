@@ -1,145 +1,71 @@
-<div align="center">
+# Chill Ghar - Service Discovery Module
 
-# Chill Ghar — Service Discovery Module
+Flutter implementation of the **Service Discovery** flow for the Chill Ghar home services app, covering service exploration, category/price filtering, and dynamic package selection.
 
-**Home Services Booking UI & Architecture Assessment in Flutter**
+## Demo
 
-![Flutter](https://img.shields.io/badge/Flutter-3.41.6-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.11.4-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![Riverpod](https://img.shields.io/badge/State-Riverpod-5B3DF5?style=for-the-badge)
-![GoRouter](https://img.shields.io/badge/Navigation-GoRouter-19152F?style=for-the-badge)
+![Chill Ghar Service Discovery walkthrough](docs/demo/chill_ghar_demo.gif)
 
-*Inspired by the Chill Ghar mobile app design system — built with clean feature-first architecture, Riverpod reactive state, GoRouter declarative navigation, and local dummy data.*
+[Watch full screen recording (MP4)](docs/demo/chill_ghar_demo.mp4)
 
-</div>
+The walkthrough (recorded on iPhone 16, iOS 18.3) covers:
+- Browsing home service categories, popular services, and recommended services on **Explore**
+- Filtering by category and price range (`Under Rs 600`, `Rs 600 - 1,100`, `Rs 1,100+`) and sorting on **Service Listing**
+- Viewing service details and switching between **Basic**, **Standard**, and **Premium** packages with live updates to total price and included items
+- Adding a package to the cart, viewing the cart summary sheet, and using live search with empty-state reset
 
----
+## Screenshots
 
-## Live Demo Walkthrough
+| Explore Services (`/`) | Service Listing (`/services`) | Service Details (`/service/:id`) |
+| :---: | :---: | :---: |
+| ![Explore Services](docs/demo/screen_explore.png) | ![Service Listing](docs/demo/screen_listing.png) | ![Service Details](docs/demo/screen_details.png) |
 
-<table>
-  <tr>
-    <td width="300" align="center" valign="top">
-      <a href="docs/demo/chill_ghar_demo.mp4">
-        <img src="docs/demo/chill_ghar_demo.gif" alt="Chill Ghar Service Discovery Demo" width="260" />
-      </a>
-      <br />
-      <br />
-      <a href="docs/demo/chill_ghar_demo.mp4">
-        <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Full%20HD%20Video-MP4%20(56s)-5B3DF5?style=for-the-badge" alt="Watch Full Demo MP4" />
-      </a>
-    </td>
-    <td valign="top">
-      <h3>What the Walkthrough Demonstrates</h3>
-      <p>Recorded live on <strong>iPhone 16 (iOS 18.3 Simulator)</strong>, showcasing the end-to-end connected 3-screen flow:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Flow Step</th>
-            <th>What Happens</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Explore Services</strong></td>
-            <td>Displays location header, live cart badge, instant search bar, urgent booking banner, 7 home service categories, <em>Popular services</em> carousel, and <em>Recommended for you</em> cards.</td>
-          </tr>
-          <tr>
-            <td><strong>2. Category &amp; Listing</strong></td>
-            <td>Tapping a category (e.g., <em>Cleaning</em>) opens Service Listing with active category pills, price-range filters (<code>Under Rs 600</code>, <code>Rs 600 - 1,100</code>, <code>Rs 1,100+</code>), and sorting (<code>Low to High</code>, <code>High to Low</code>, <code>Top Rated</code>).</td>
-          </tr>
-          <tr>
-            <td><strong>3. Service Details &amp; Packages</strong></td>
-            <td>Displays the <code>#EEEAFE</code> hero visual, ratings, duration, service description, and selectable <strong>Basic</strong>, <strong>Standard</strong>, and <strong>Premium</strong> package tiers.</td>
-          </tr>
-          <tr>
-            <td><strong>4. Dynamic Pricing &amp; Highlights</strong></td>
-            <td>Switching packages smoothly updates both the sticky bottom <strong>Total (<code>Rs</code>)</strong> price and the <strong>What is included</strong> checklist per tier without layout jumps.</td>
-          </tr>
-          <tr>
-            <td><strong>5. Add to Cart &amp; Live Search</strong></td>
-            <td>Adding a package increments the cart badge, displays an auto-dismissing SnackBar with <em>View cart</em> preview sheet, and live search handles matching results + empty states with reset.</td>
-          </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
-</table>
+## Tech Stack
 
----
+- **Flutter & Dart** (`3.41.6` / `3.11.4`)
+- **State management**: `flutter_riverpod` (`NotifierProvider`, `NotifierProvider.family`, computed filter/cart providers)
+- **Navigation**: `go_router` (`/`, `/services`, `/service/:id`)
+- **Data**: Local dummy catalog (7 categories, 9 services, 27 packages) with bundled `Poppins` font assets
 
-## Screen Showcase
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <strong>1. Explore Services (<code>/</code>)</strong><br /><br />
-      <img src="docs/demo/screen_explore.png" alt="Explore Services Screen" width="240" /><br /><br />
-      <sub>Categories grid, search bar, promo banner, Popular &amp; Recommended cards with starting prices.</sub>
-    </td>
-    <td align="center" width="33%">
-      <strong>2. Service Listing (<code>/services</code>)</strong><br /><br />
-      <img src="docs/demo/screen_listing.png" alt="Service Listing Screen" width="240" /><br /><br />
-      <sub>Category filtering, live keyword search, price-range chips, sort menu, and empty-results reset.</sub>
-    </td>
-    <td align="center" width="33%">
-      <strong>3. Service Details (<code>/service/:id</code>)</strong><br /><br />
-      <img src="docs/demo/screen_details.png" alt="Service Details Screen" width="240" /><br /><br />
-      <sub>Hero artwork, service info, Basic/Standard/Premium selection, per-package inclusions &amp; dynamic total.</sub>
-    </td>
-  </tr>
-</table>
-
----
-
-## Architecture & Project Structure
+## Project Structure
 
 ```text
 lib/
-├── app.dart                                         # Root MaterialApp.router wired to Riverpod + GoRouter
-├── main.dart                                        # ProviderScope entry point
-├── core/
-│   ├── router/app_router.dart                       # Declarative routes: '/', '/services', '/service/:id'
-│   ├── theme/app_colors.dart                        # Chill Ghar palette (#5B3DF5, #EEEAFE, #19152F)
-│   ├── theme/app_theme.dart                         # Material 3 theme with bundled Poppins typography
-│   └── utils/currency_formatter.dart                # PKR currency formatter ('Rs 1,200')
-└── features/service_discovery/
-    ├── data/dummy_services_data.dart                # 7 categories, 9 services, 27 package tiers
-    ├── models/                                      # HomeService, ServiceCategory, ServicePackage, CartItem
-    ├── providers/service_discovery_providers.dart   # Riverpod Notifier & filtered/cart providers
-    ├── screens/
-    │   ├── explore_services_screen.dart
-    │   ├── service_listing_screen.dart
-    │   └── service_details_screen.dart
-    └── widgets/                                     # Reusable UI components (cards, search, badges, empty state)
+  app.dart
+  main.dart
+  core/
+    router/app_router.dart
+    theme/app_colors.dart
+    theme/app_theme.dart
+    utils/currency_formatter.dart
+  features/service_discovery/
+    data/dummy_services_data.dart
+    models/
+      cart_item.dart
+      home_service.dart
+      service_category.dart
+      service_package.dart
+    providers/service_discovery_providers.dart
+    screens/
+      explore_services_screen.dart
+      service_listing_screen.dart
+      service_details_screen.dart
+    widgets/
+      cart_badge_button.dart
+      category_tile.dart
+      chill_search_bar.dart
+      empty_services_view.dart
+      package_option_card.dart
+      popular_service_card.dart
+      service_artwork.dart
+      service_list_card.dart
 ```
 
----
-
-## Design Tokens
-
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| Primary Purple | `#5B3DF5` | Primary CTAs, active chips, selected package borders & radio indicators |
-| Light Purple | `#EEEAFE` | Hero artwork backdrop, category icon tiles, badges |
-| Dark Navy | `#19152F` | Headings, package titles, total price |
-| Secondary Text | `#777286` | Subtitles, metadata, package feature descriptions |
-| Typography | `Poppins` | Bundled locally in `assets/fonts/` (`400`, `500`, `600`, `700`) |
-
----
-
-## Running & Testing Locally
+## Getting Started
 
 ```bash
-# Install dependencies
 flutter pub get
-
-# Static analysis
 flutter analyze
-
-# Run widget & flow tests (5/5 passing)
 flutter test
-
-# Run on device or simulator
 flutter run
 ```

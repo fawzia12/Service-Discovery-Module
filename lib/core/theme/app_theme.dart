@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Theme configuration aligned with the Chill Ghar Figma specification.
 abstract final class AppTheme {
   static const String fontFamily = 'Poppins';
 

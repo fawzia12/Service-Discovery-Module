@@ -6,7 +6,6 @@ import '../../features/service_discovery/screens/explore_services_screen.dart';
 import '../../features/service_discovery/screens/service_details_screen.dart';
 import '../../features/service_discovery/screens/service_listing_screen.dart';
 
-/// Route paths and helpers for the Service Discovery Module.
 abstract final class AppRoutes {
   static const String explore = '/';
   static const String services = '/services';

@@ -4,7 +4,6 @@ import '../models/home_service.dart';
 import '../models/service_category.dart';
 import '../models/service_package.dart';
 
-/// Local dummy catalog directly aligned with Chill Ghar's Figma screens.
 abstract final class DummyServicesData {
   static const List<ServiceCategory> categories = [
     ServiceCategory(
@@ -50,7 +49,8 @@ abstract final class DummyServicesData {
       categoryId: 'cleaning',
       categoryLabel: 'Cleaning',
       name: 'Home cleaning',
-      shortDescription: 'Complete room, floor, and surface cleaning at flat rates.',
+      shortDescription:
+          'Complete room, floor, and surface cleaning at flat rates.',
       fullDescription:
           'Trained and CNIC-verified Chill Ghar professionals bring eco-friendly supplies and vacuum equipment for spotless rooms, kitchens, and living spaces.',
       rating: 4.8,
@@ -105,7 +105,8 @@ abstract final class DummyServicesData {
       categoryId: 'car_wash',
       categoryLabel: 'Car wash',
       name: 'Car wash at home',
-      shortDescription: 'Foam wash, interior vacuum, and detailing in your driveway.',
+      shortDescription:
+          'Foam wash, interior vacuum, and detailing in your driveway.',
       fullDescription:
           'Save a trip to the service station. Our doorstep car care partner brings water, foam tools, and microfiber kits directly to your driveway.',
       rating: 4.8,
@@ -160,7 +161,8 @@ abstract final class DummyServicesData {
       categoryId: 'beauty',
       categoryLabel: 'Beauty',
       name: 'Beauty & salon at home',
-      shortDescription: 'Certified women beauticians with sterile salon-grade kits.',
+      shortDescription:
+          'Certified women beauticians with sterile salon-grade kits.',
       fullDescription:
           'Enjoy hygienic grooming, hydra-facials, mani-pedi, and spa treatments in the comfort of your home with sealed disposable supplies.',
       rating: 4.6,
@@ -217,7 +219,8 @@ abstract final class DummyServicesData {
       categoryId: 'kitchen',
       categoryLabel: 'Kitchen',
       name: 'Kitchen cleaning at home',
-      shortDescription: 'Degreasing for countertops, chimney, cabinets, and stove.',
+      shortDescription:
+          'Degreasing for countertops, chimney, cabinets, and stove.',
       fullDescription:
           'Deep kitchen sanitization targeting stubborn oil stains, cabinet exteriors, tiles, sinks, and everyday kitchen appliances.',
       rating: 4.5,
@@ -273,7 +276,8 @@ abstract final class DummyServicesData {
       categoryId: 'laundry',
       categoryLabel: 'Laundry',
       name: 'Laundry service at home',
-      shortDescription: 'Color-sorted wash, soft drying, and crisp doorstep return.',
+      shortDescription:
+          'Color-sorted wash, soft drying, and crisp doorstep return.',
       fullDescription:
           'Hassle-free garment care with fabric-safe detergents, careful sorting by color, hygienic drying, and neat folding or pressing.',
       rating: 4.5,
@@ -329,7 +333,8 @@ abstract final class DummyServicesData {
       categoryId: 'ironing',
       categoryLabel: 'Ironing',
       name: 'Ironing & steam press at home',
-      shortDescription: 'Wrinkle-free steam press with hanger packaging in 24 hrs.',
+      shortDescription:
+          'Wrinkle-free steam press with hanger packaging in 24 hrs.',
       fullDescription:
           'Commercial-grade steam ironing tailored for everyday wear, formal shirts, suits, and delicate ethnic outfits with protective garment covers.',
       rating: 4.6,
@@ -387,7 +392,8 @@ abstract final class DummyServicesData {
       categoryId: 'bike_wash',
       categoryLabel: 'Bike wash',
       name: 'Bike wash at home',
-      shortDescription: 'Foam bath, chain degreasing, and protective body polish.',
+      shortDescription:
+          'Foam bath, chain degreasing, and protective body polish.',
       fullDescription:
           'On-site motorcycle wash and detailing with foam cannon, chain cleaning and lubrication, and zero-scratch microfiber finish.',
       rating: 4.7,
@@ -427,8 +433,7 @@ abstract final class DummyServicesData {
           id: 'bike-premium',
           tier: PackageTier.premium,
           name: 'Premium Bike Detailing',
-          featuresSummary:
-              'Deep cleaning, body polish and complete bike care',
+          featuresSummary: 'Deep cleaning, body polish and complete bike care',
           price: 1499,
           includedItems: [
             'Full engine & chrome rust-spot polishing + chain lube',
@@ -498,7 +503,8 @@ abstract final class DummyServicesData {
       categoryId: 'beauty',
       categoryLabel: 'Beauty',
       name: 'Mehndi & festive care',
-      shortDescription: 'Organic mehndi artistry at home for Eid, parties & weddings.',
+      shortDescription:
+          'Organic mehndi artistry at home for Eid, parties & weddings.',
       fullDescription:
           'Experienced women mehndi artists visit your home using chemical-free organic henna cones for minimal, festive, or bridal designs.',
       rating: 4.9,

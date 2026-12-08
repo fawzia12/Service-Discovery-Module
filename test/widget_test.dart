@@ -31,44 +31,45 @@ void main() {
     expect(find.text('Recommended for you'), findsOneWidget);
   });
 
-  testWidgets('Category navigation, search, price filter, sort, and empty state', (
-    tester,
-  ) async {
-    await tester.pumpWidget(createApp());
-    await tester.pumpAndSettle();
+  testWidgets(
+    'Category navigation, search, price filter, sort, and empty state',
+    (tester) async {
+      await tester.pumpWidget(createApp());
+      await tester.pumpAndSettle();
 
-    // Navigate from Explore -> Service Listing by tapping Cleaning category.
-    await tester.tap(find.text('Cleaning').first);
-    await tester.pumpAndSettle();
+      // Navigate from Explore -> Service Listing by tapping Cleaning category.
+      await tester.tap(find.text('Cleaning').first);
+      await tester.pumpAndSettle();
 
-    expect(find.text('Home cleaning'), findsOneWidget);
-    expect(find.text('Bathroom cleaning'), findsOneWidget);
+      expect(find.text('Home cleaning'), findsOneWidget);
+      expect(find.text('Bathroom cleaning'), findsOneWidget);
 
-    // Switch to All and apply price filter Under Rs 600.
-    await tester.tap(find.text('All').first);
-    await tester.pumpAndSettle();
-    expect(find.text('9 services found'), findsOneWidget);
+      // Switch to All and apply price filter Under Rs 600.
+      await tester.tap(find.text('All').first);
+      await tester.pumpAndSettle();
+      expect(find.text('9 services found'), findsOneWidget);
 
-    await tester.tap(find.text('Under Rs 600'));
-    await tester.pumpAndSettle();
-    expect(find.text('3 services found'), findsOneWidget);
+      await tester.tap(find.text('Under Rs 600'));
+      await tester.pumpAndSettle();
+      expect(find.text('3 services found'), findsOneWidget);
 
-    // Sort by Price: Low to High.
-    await tester.tap(find.text('Sort'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Price: Low to High'));
-    await tester.pumpAndSettle();
-    expect(find.text('Price: Low to High'), findsOneWidget);
+      // Sort by Price: Low to High.
+      await tester.tap(find.text('Sort'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Price: Low to High'));
+      await tester.pumpAndSettle();
+      expect(find.text('Price: Low to High'), findsOneWidget);
 
-    // Trigger empty search result and verify Clear all filters works.
-    await tester.enterText(find.byType(TextField), 'nonexistent-xyz');
-    await tester.pumpAndSettle();
-    expect(find.text('No services match "nonexistent-xyz"'), findsOneWidget);
+      // Trigger empty search result and verify Clear all filters works.
+      await tester.enterText(find.byType(TextField), 'nonexistent-xyz');
+      await tester.pumpAndSettle();
+      expect(find.text('No services match "nonexistent-xyz"'), findsOneWidget);
 
-    await tester.tap(find.text('Clear all filters'));
-    await tester.pumpAndSettle();
-    expect(find.text('9 services found'), findsOneWidget);
-  });
+      await tester.tap(find.text('Clear all filters'));
+      await tester.pumpAndSettle();
+      expect(find.text('9 services found'), findsOneWidget);
+    },
+  );
 
   testWidgets('Service details switches packages, updates total, and adds to cart', (
     tester,
@@ -109,10 +110,7 @@ void main() {
     await tester.tap(find.text('Full detailing'));
     await tester.pumpAndSettle();
     expect(find.text('Rs 4,500'), findsNWidgets(2));
-    expect(
-      find.text('Partner brings water, foam and all tools'),
-      findsNothing,
-    );
+    expect(find.text('Partner brings water, foam and all tools'), findsNothing);
     expect(
       find.text('Deep seat & carpet stain extraction + AC vent sanitizing'),
       findsOneWidget,
@@ -169,22 +167,23 @@ void main() {
     expect(find.text('1 service found'), findsNothing);
   });
 
-  testWidgets('Explore search finds all services including mehndi immediately', (
-    tester,
-  ) async {
-    await tester.pumpWidget(createApp());
-    await tester.pumpAndSettle();
+  testWidgets(
+    'Explore search finds all services including mehndi immediately',
+    (tester) async {
+      await tester.pumpWidget(createApp());
+      await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextField), 'mehndi');
-    await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'mehndi');
+      await tester.pumpAndSettle();
 
-    expect(find.text('Search results (1)'), findsOneWidget);
-    expect(find.text('Mehndi & festive care'), findsOneWidget);
+      expect(find.text('Search results (1)'), findsOneWidget);
+      expect(find.text('Mehndi & festive care'), findsOneWidget);
 
-    // Filter & sort navigates to Service Listing with the query pre-filled.
-    await tester.tap(find.text('Filter & sort'));
-    await tester.pumpAndSettle();
-    expect(find.text('1 service found'), findsOneWidget);
-    expect(find.text('Mehndi & festive care'), findsOneWidget);
-  });
+      // Filter & sort navigates to Service Listing with the query pre-filled.
+      await tester.tap(find.text('Filter & sort'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 service found'), findsOneWidget);
+      expect(find.text('Mehndi & festive care'), findsOneWidget);
+    },
+  );
 }

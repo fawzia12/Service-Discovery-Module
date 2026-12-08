@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../models/home_service.dart';
 
-/// Displays Chill Ghar's `#EEEAFE` service visual used across cards and hero headers.
 class ServiceArtwork extends StatelessWidget {
   const ServiceArtwork({
     super.key,

@@ -10,7 +10,6 @@ import '../widgets/chill_search_bar.dart';
 import '../widgets/empty_services_view.dart';
 import '../widgets/service_list_card.dart';
 
-/// Screen 2: Service Listing — category filtering, search, price filter & sorting.
 class ServiceListingScreen extends ConsumerStatefulWidget {
   const ServiceListingScreen({
     super.key,
@@ -333,10 +332,7 @@ class _FilterPill extends StatelessWidget {
 }
 
 class _SortDropdownButton extends StatelessWidget {
-  const _SortDropdownButton({
-    required this.selected,
-    required this.onSelected,
-  });
+  const _SortDropdownButton({required this.selected, required this.onSelected});
 
   final ServiceSortOption selected;
   final ValueChanged<ServiceSortOption> onSelected;

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-/// Pill-like rounded search input matching Chill Ghar's home search bar.
 class ChillSearchBar extends StatelessWidget {
   const ChillSearchBar({
     super.key,

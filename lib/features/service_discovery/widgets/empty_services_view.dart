@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-/// Empty search/filter state displayed on Service Listing when no services match.
 class EmptyServicesView extends StatelessWidget {
   const EmptyServicesView({
     super.key,
@@ -52,10 +51,9 @@ class EmptyServicesView extends StatelessWidget {
             Text(
               'Try another keyword, switch category, or widen your price filter.',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontSize: 12.5,
-                height: 1.45,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(fontSize: 12.5, height: 1.45),
             ),
             const SizedBox(height: 20),
             FilledButton.icon(
