@@ -2,13 +2,11 @@
 
 Flutter implementation of the **Service Discovery** flow for the Chill Ghar home services app, covering service exploration, category/price filtering, and dynamic package selection.
 
-## Demo
+## Demo Video
 
-![Chill Ghar Service Discovery walkthrough](docs/demo/chill_ghar_demo.gif)
+**[Watch full screen recording (56s MP4)](docs/demo/chill_ghar_demo.mp4)**
 
-[Watch full screen recording (MP4)](docs/demo/chill_ghar_demo.mp4)
-
-The walkthrough (recorded on iPhone 16, iOS 18.3) covers:
+Recorded on iPhone 16 (iOS 18.3), covering:
 - Browsing home service categories, popular services, and recommended services on **Explore**
 - Filtering by category and price range (`Under Rs 600`, `Rs 600 - 1,100`, `Rs 1,100+`) and sorting on **Service Listing**
 - Viewing service details and switching between **Basic**, **Standard**, and **Premium** packages with live updates to total price and included items
