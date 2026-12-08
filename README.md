@@ -4,7 +4,7 @@ Flutter implementation of the **Service Discovery** flow for the Chill Ghar home
 
 ## Demo Video
 
-**[Watch full screen recording (56s MP4)](docs/demo/chill_ghar_demo.mp4)**
+**[Watch full screen recording (56s MP4)](https://github.com/fawzia12/Service-Discovery-Module/raw/main/docs/demo/chill_ghar_demo.mp4)**
 
 Recorded on iPhone 16 (iOS 18.3), covering:
 - Browsing home service categories, popular services, and recommended services on **Explore**
